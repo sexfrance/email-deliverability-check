@@ -1,0 +1,4 @@
+# Plain text with LF line endings everywhere. Shell scripts in particular:
+# with CRLF endings bash fails on "\r".
+* text=auto eol=lf
+*.sh text eol=lf

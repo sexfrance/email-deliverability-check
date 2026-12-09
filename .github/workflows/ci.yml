@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: shellcheck and bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: bash -n email-check.sh
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck -x email-check.sh
+
+      - name: Smoke test
+        run: |
+          bash email-check.sh --help > /dev/null
+          bash email-check.sh --version
+          # Usage errors exit with 2.
+          set +e
+          bash email-check.sh "not a domain"; test $? -eq 2
+          bash email-check.sh example.com --ip 999.1.1.1; test $? -eq 2
+          # A live run: 0 (no failure) or 1 (a check failed) are both fine;
+          # 2 or 3 would mean the script itself is broken.
+          command -v dig || sudo apt-get install -y dnsutils
+          bash email-check.sh example.com; test $? -le 1
