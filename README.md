@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="email-deliverability-check: Why does my email go to spam?" width="100%"></p>
+
 # email-deliverability-check: SPF, DKIM, DMARC, PTR and blocklist checker in bash
 
 Why does my email go to spam? This script checks the DNS records that decide it, for any domain and the IP address your mail server sends from:
@@ -16,6 +18,8 @@ by VeloRDP ([velordp.cloud](https://velordp.cloud))
 ```bash
 curl -fsSL https://velordp.cloud/email-check.sh | bash -s -- example.com
 ```
+
+<p align="center"><img src="assets/demo.png" alt="email-deliverability-check example" width="90%"></p>
 
 Pure bash and `dig`. It runs on your own machine and asks nothing but DNS: no account, no API key, no data sent to us. Add `--api` if you prefer the hosted checker.
 
